@@ -23,7 +23,7 @@ async function walk(dir: string, rootDir: string, files: ParsedFile[]): Promise<
     if (shouldIgnore(entry.name)) continue;
 
     const absolutePath = path.join(dir, entry.name);
-    const relativePath = path.relative(rootDir, absolutePath);
+    const relativePath = path.relative(rootDir, absolutePath).split(path.sep).join("/");
 
     if (entry.isDirectory()) {
       await walk(absolutePath, rootDir, files);

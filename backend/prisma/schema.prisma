@@ -20,6 +20,7 @@ model Repository {
   updatedAt       DateTime          @updatedAt
   analysisHistory AnalysisHistory[]
   chatSessions    ChatSession[]
+  codeChunks      CodeChunk[]
 }
 
 model AnalysisHistory {
@@ -142,4 +143,20 @@ model EvaluationRun {
   createdAt      DateTime @default(now())
 
   @@index([repositoryId, createdAt])
+}
+
+model CodeChunk {
+  id           String                       @id
+  repositoryId String
+  chunkIndex   Int
+  filePath     String
+  language     String
+  content      String
+  embedding    Unsupported("vector(768)")
+  createdAt    DateTime                     @default(now())
+
+  repository Repository @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+
+  @@index([repositoryId])
+  @@index([repositoryId, filePath])
 }
